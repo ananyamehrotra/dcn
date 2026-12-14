@@ -57,3 +57,16 @@ cd ~/ns-allinone-3.39/ns-3.39
 ### Notes
 - **11B:** ns-3 has no TCP Tahoe class. Compare Reno (`TcpLinuxReno`) with `TcpNewReno` and explain Tahoe from theory. On 3 duplicate ACKs, Tahoe drops cwnd to 1 and restarts slow start, while Reno halves cwnd (fast recovery). Add `--num_flows=3 --error_p=0.001` to see a bigger difference. `tracing = true` also writes a large `-ascii` file (about 100 MB per run), which can be deleted.
 - **Visualizer:** add `--vis` to any run command if ns-3 was built with Python bindings (`./ns3 configure --enable-examples --enable-python-bindings`).
+
+## Wireshark (Part B)
+
+Step-by-step capture instructions and model answers for every detailed question in the question bank:
+
+| File | Exercises | Topic |
+|---|---|---|
+| [`wireshark/1B_HTTP.md`](wireshark/1B_HTTP.md) | 1B | HTTP: GET/response, conditional GET, long documents, embedded objects, authentication |
+| [`wireshark/2B_IP_ICMP.md`](wireshark/2B_IP_ICMP.md) | 2B, 13B | IP and ICMP: header fields and fragmentation |
+| [`wireshark/3B_DNS.md`](wireshark/3B_DNS.md) | 3B, 12B | DNS: queries, responses, nslookup |
+| [`wireshark/4B_DHCP.md`](wireshark/4B_DHCP.md) | 4B, 10B | DHCP: Discover/Offer/Request/ACK, release, lease |
+
+Answers marked *(your value)* depend on your own capture. Windows equivalents are given for the Linux-only commands (`ping -l` instead of `ping -s`, `ipconfig /all` instead of `nmcli`, `ipconfig /release` and `/renew` instead of `dhclient`).
